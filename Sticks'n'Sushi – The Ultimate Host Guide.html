@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sticks'n'Sushi – The Ultimate Host Guide</title>
+<link href="./Sticks&#39;n&#39;Sushi – The Ultimate Host Guide_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --bordeaux: #6B1A2A;
+    --bordeaux-dark: #4A0F1C;
+    --bordeaux-light: #8B2A3E;
+    --bordeaux-pale: #F7EAED;
+    --white: #FDFAF8;
+    --cream: #F2EDE6;
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --text: #1A0A0F;
+    --text-light: #5C3D47;
+    --border: rgba(107,26,42,0.13);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--bordeaux), var(--gold));
+    z-index: 2000;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(150deg, var(--bordeaux-dark) 0%, var(--bordeaux) 55%, #9B2535 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.04) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(201,169,110,0.08) 0%, transparent 40%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.45em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(54px, 12vw, 116px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 0.95;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero-title strong {
+    font-weight: 800;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(15px, 2.2vw, 19px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+    margin: 24px auto 52px;
+    max-width: 520px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    max-width: 680px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.85s forwards;
+  }
+
+  .hero-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: rgba(255,255,255,0.88);
+    padding: 9px 20px;
+    border-radius: 100px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    backdrop-filter: blur(6px);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .hero-pill:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bordeaux-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201,169,110,0.3);
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.4s forwards;
+  }
+  .scroll-cue span {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+  .scroll-chevron {
+    width: 20px; height: 20px;
+    border-right: 1.5px solid rgba(255,255,255,0.3);
+    border-bottom: 1.5px solid rgba(255,255,255,0.3);
+    transform: rotate(45deg);
+    animation: chevBounce 1.8s ease-in-out infinite;
+  }
+
+  /* ── STICKY NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: rgba(253,250,248,0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 500;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    gap: 16px;
+  }
+  .nav-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--bordeaux);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-dots {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--bordeaux-pale);
+    border: 1.5px solid rgba(107,26,42,0.35);
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .nav-dot.active {
+    background: var(--bordeaux);
+    border-color: var(--bordeaux);
+    transform: scale(1.5);
+  }
+  .nav-dot:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bordeaux-dark);
+    color: white;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* ── WRAPPER ── */
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 84px 28px;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .wrap.visible { opacity:1; transform:translateY(0); }
+
+  /* ── SECTION TYPOGRAPHY ── */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .eyebrow::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+
+  .sec-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
+    color: var(--bordeaux-dark);
+    line-height: 0.97;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .sec-lead {
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 36px;
+    max-width: 700px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border) 30%, var(--border) 70%, transparent);
+  }
+
+  /* ── QUOTE ── */
+  .blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 18px 26px;
+    margin: 28px 0;
+    background: var(--cream);
+    border-radius: 0 10px 10px 0;
+  }
+  .blockquote p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 600;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--bordeaux-dark);
+    line-height: 1.25;
+  }
+
+  /* ── CARDS ── */
+  .grid-2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 28px; }
+  .grid-3 { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 28px; }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .card::before {
+    content:'';
+    position:absolute;
+    top:0;left:0;
+    width:4px;height:100%;
+    background: var(--bordeaux);
+    border-radius: 4px 0 0 4px;
+  }
+  .card:hover {
+    box-shadow: 0 10px 40px rgba(107,26,42,0.13);
+    transform: translateY(-4px);
+    border-color: rgba(107,26,42,0.25);
+  }
+  .card-icon { font-size: 30px; margin-bottom: 14px; display:block; }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bordeaux-dark);
+    margin-bottom: 9px;
+  }
+  .card-text { font-family: 'Barlow', sans-serif; font-size: 14px; line-height: 1.68; color: var(--text-light); }
+
+  /* ── DARK BANNER ── */
+  .banner {
+    background: linear-gradient(135deg, var(--bordeaux-dark) 0%, var(--bordeaux) 100%);
+    border-radius: 16px;
+    padding: 36px 32px;
+    color: white;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::after {
+    content:'';
+    position:absolute;
+    right:-30px;top:-30px;
+    width:140px;height:140px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.04);
+  }
+  .banner-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .banner p { font-family: 'Barlow', sans-serif; font-size: 15px; line-height: 1.75; opacity: 0.9; }
+  .banner strong { color: var(--gold-light); }
+
+  /* ── STEPS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 28px 0;
+  }
+  .steps::before {
+    content:'';
+    position:absolute;
+    left:21px; top:24px; bottom:24px;
+    width:2px;
+    background: linear-gradient(to bottom, var(--bordeaux), rgba(107,26,42,0.1));
+  }
+  .step {
+    display:flex;
+    gap: 22px;
+    align-items:flex-start;
+    padding: 18px 0;
+  }
+  .step-num {
+    width:42px;height:42px;
+    border-radius:50%;
+    background: var(--bordeaux);
+    color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:20px;font-weight:800;
+    flex-shrink:0;
+    z-index:1;
+    box-shadow: 0 0 0 5px var(--white), 0 0 0 6px rgba(107,26,42,0.1);
+  }
+  .step-body { padding-top: 7px; }
+  .step-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bordeaux-dark); margin-bottom: 4px; }
+  .step-text { font-family: 'Barlow', sans-serif; font-size: 14px; color: var(--text-light); line-height: 1.65; }
+
+  /* ── BULLET LIST ── */
+  .blist { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .blist li {
+    display:flex; gap:14px; align-items:flex-start;
+    padding:14px 18px;
+    background: var(--cream);
+    border-radius: 9px;
+    font-size:14.5px;
+    line-height:1.65;
+    color: var(--text-light);
+    transition: background 0.2s;
+  }
+  .blist li:hover { background: var(--bordeaux-pale); }
+  .blist li::before { content:'✦'; color:var(--bordeaux); font-size:10px; margin-top:4px; flex-shrink:0; }
+
+  /* ── TABLE READING ── */
+  .table-read { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+  .tr-row {
+    display:flex; gap:16px; padding:14px 18px;
+    border-radius: 9px;
+    align-items:center;
+    background: var(--cream);
+    border:1px solid transparent;
+    transition: border 0.2s;
+  }
+  .tr-row:hover { border-color: var(--bordeaux-light); }
+  .tr-row.hot { background: var(--bordeaux-pale); border-color: rgba(107,26,42,0.2); }
+  .tr-emoji { font-size:22px; flex-shrink:0; }
+  .tr-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bordeaux-dark); font-size: 16px; margin-bottom: 2px; }
+  .tr-sub { font-family: 'Barlow', sans-serif; font-size: 13px; color: var(--text-light); }
+
+  /* ── ACCORDION ── */
+  .accordion-group { display:flex; flex-direction:column; gap:10px; margin-top:24px; }
+  .acc {
+    border:1px solid var(--border);
+    border-radius:11px;
+    overflow:hidden;
+  }
+  .acc-head {
+    width:100%;
+    padding:17px 22px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;
+    background: var(--white);
+    border:none;
+    text-align:left;
+    transition: background 0.2s;
+    gap:12px;
+  }
+  .acc-head:hover { background: var(--bordeaux-pale); }
+  .acc-head.open { background: var(--bordeaux); }
+  .acc-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--bordeaux-dark);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .acc-head.open .acc-tag { color: white; }
+  .acc-arrow { font-size: 11px; color: var(--bordeaux); transition: transform 0.3s; flex-shrink: 0; }
+  .acc-head.open .acc-arrow { transform: rotate(180deg); color: var(--gold); }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    background: var(--cream);
+  }
+  .acc-body.open { max-height: 700px; padding: 22px 24px; }
+  .acc-body p { font-family: 'Barlow', sans-serif; font-size: 14.5px; line-height: 1.78; color: var(--text-light); }
+  .acc-body p + p { margin-top: 12px; }
+  .acc-body em { color: var(--bordeaux); font-style: italic; }
+  .acc-body strong { color: var(--bordeaux-dark); }
+
+  /* ── ROLE CARDS ── */
+  .role-card {
+    border-radius:12px;
+    padding:22px 16px;
+    text-align:center;
+    border:1px solid var(--border);
+    background: var(--white);
+    transition:all 0.3s;
+    cursor:default;
+  }
+  .role-card:hover {
+    background: var(--bordeaux);
+    border-color: var(--bordeaux);
+    transform:translateY(-5px);
+    box-shadow:0 14px 36px rgba(107,26,42,0.22);
+  }
+  .role-card:hover .role-name,
+  .role-card:hover .role-desc { color:white; }
+  .role-emoji { font-size: 28px; margin-bottom: 12px; display: block; }
+  .role-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--bordeaux-dark);
+    margin-bottom: 6px;
+    transition: color 0.3s;
+  }
+  .role-desc { font-family: 'Barlow', sans-serif; font-size: 12px; color: var(--text-light); line-height: 1.5; transition: color 0.3s; }
+
+  /* ── CHECKLIST ── */
+  .cklist { display:flex; flex-direction:column; gap:9px; }
+  .ck-item {
+    display:flex; align-items:center; gap:14px;
+    padding:14px 18px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:9px;
+    cursor:pointer;
+    transition:all 0.2s;
+    user-select:none;
+  }
+  .ck-item:hover { border-color:var(--bordeaux-light); }
+  .ck-item.done { background:var(--bordeaux-pale); border-color:var(--bordeaux); }
+  .ck-box {
+    width:22px;height:22px;border-radius:50%;
+    border:2px solid var(--bordeaux-light);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    transition:all 0.2s;
+    font-size:11px;color:white;
+  }
+  .ck-item.done .ck-box { background:var(--bordeaux); border-color:var(--bordeaux); }
+  .ck-label { font-family: 'Barlow', sans-serif; font-size: 14px; color: var(--text); line-height: 1.5; }
+  .ck-item.done .ck-label { text-decoration: line-through; color: var(--text-light); }
+  .ck-progress {
+    display: flex; align-items: center; gap: 12px; margin-top: 16px;
+  }
+  .ck-bar {
+    flex: 1; height: 6px;
+    background: var(--border);
+    border-radius: 100px; overflow: hidden;
+  }
+  .ck-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--bordeaux), var(--gold));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+  .ck-pct { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; color: var(--bordeaux); min-width: 36px; }
+
+  /* ── QUIZ ── */
+  .quiz-wrap {
+    background: var(--cream);
+    border-radius:18px;
+    padding:36px 32px;
+    margin-top:28px;
+  }
+  .quiz-q {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--bordeaux-dark);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .quiz-opts { display:flex; flex-direction:column; gap:10px; }
+  .quiz-opt {
+    padding: 14px 20px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14.5px;
+    color: var(--text);
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color:var(--bordeaux-light); background:var(--bordeaux-pale); }
+  .quiz-opt.correct { background:#d4f0da; border-color:#2d8a4e; color:#1a5928; pointer-events:none; }
+  .quiz-opt.wrong { background:#f8d7da; border-color:#c0392b; color:#721c24; pointer-events:none; }
+  .quiz-opt.disabled { pointer-events:none; opacity:0.55; }
+  .quiz-fb {
+    margin-top:16px;padding:14px 18px;
+    border-radius:9px;font-size:14px;line-height:1.65;
+    display:none;
+  }
+  .quiz-fb.show { display:block; }
+  .quiz-fb.good { background:#d4f0da; color:#1a5928; }
+  .quiz-fb.bad  { background:#f8d7da; color:#721c24; }
+  .quiz-footer {
+    display:flex;justify-content:space-between;align-items:center;margin-top:22px;
+  }
+  .quiz-count { font-size:13px; color:var(--text-light); }
+  .quiz-score-bar {
+    display:flex;gap:6px;margin-top:6px;
+  }
+  .quiz-pip {
+    width:10px;height:10px;border-radius:50%;
+    background:var(--border);
+    transition:background 0.3s;
+  }
+  .quiz-pip.correct { background:var(--bordeaux); }
+  .quiz-pip.wrong { background:#c0392b; }
+  .btn {
+    background: var(--bordeaux);
+    color: white; border: none;
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .btn:hover { background:var(--bordeaux-dark); transform:translateY(-1px); box-shadow:0 5px 16px rgba(107,26,42,0.25); }
+  .btn:disabled { opacity:0.4; cursor:default; transform:none; box-shadow:none; }
+
+  /* ── FINAL ── */
+  .final {
+    background:linear-gradient(150deg, var(--bordeaux-dark) 0%, var(--bordeaux) 100%);
+    padding:110px 24px;
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
+  }
+  .final::before {
+    content:'';
+    position:absolute;inset:0;
+    background-image: radial-gradient(circle at 30% 60%, rgba(201,169,110,0.07), transparent 50%),
+                      radial-gradient(circle at 75% 25%, rgba(255,255,255,0.04), transparent 40%);
+  }
+  .final-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(56px, 11vw, 108px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: white;
+    line-height: 0.92;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .final-title span { color: var(--gold); }
+  .final-sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0.75;
+    max-width: 540px; margin: 0 auto 44px;
+    line-height: 1.65;
+    position: relative;
+  }
+  .kaizen {
+    display: inline-block;
+    border: 1px solid rgba(201,169,110,0.4);
+    padding: 16px 44px;
+    border-radius: 100px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative;
+    background: rgba(255,255,255,0.04);
+  }
+  .final-note {
+    margin-top: 18px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    opacity: 0.35;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(22px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes chevBounce {
+    0%,100% { transform:rotate(45deg) translate(0,0); }
+    50%      { transform:rotate(45deg) translate(3px,3px); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 620px) {
+    .nav { padding:0 18px; }
+    .wrap { padding:60px 20px; }
+    .banner { padding:24px 20px; }
+    .quiz-wrap { padding:24px 18px; }
+    .grid-2, .grid-3 { grid-template-columns:1fr; }
+    .steps::before { left:19px; }
+    .hero { padding:50px 20px 90px; }
+    .nav-dot { width:7px; height:7px; }
+  }
+  @media (max-width: 380px) {
+    .hero-pill { font-size:12px; padding:8px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="pgBar"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">Sticks'n'Sushi · Borgergade</div>
+  <h1 class="hero-title">
+    The Ultimate<br>
+    <strong>Host Guide</strong>
+  </h1>
+  <p class="hero-tagline">You are the conductor of the entire floor. Every section, every server, every guest — it all flows through you.</p>
+  <nav class="hero-nav">
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-mindset">Who You Are</a>
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-door">The Door</a>
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-floor">Floor Mastery</a>
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-recovery">Recovery</a>
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-comms">Communication</a>
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-scenarios">Scenarios</a>
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-relations">Relationships</a>
+    <a class="hero-pill" href="file:///Users/ivanchristensen/Downloads/sns_host_guide_en_3.html#s-quiz">Quiz</a>
+  </nav>
+  <div class="scroll-cue">
+    <span>scroll</span>
+    <div class="scroll-chevron"></div>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-brand">S'n'S Borgergade</div>
+  <div class="nav-dots" id="navDots">
+    <div class="nav-dot active" data-id="s-mindset" title="Who You Are"></div>
+    <div class="nav-dot" data-id="s-door" title="The Door"></div>
+    <div class="nav-dot" data-id="s-floor" title="Floor Mastery"></div>
+    <div class="nav-dot" data-id="s-recovery" title="Recovery"></div>
+    <div class="nav-dot" data-id="s-comms" title="Communication"></div>
+    <div class="nav-dot" data-id="s-scenarios" title="Scenarios"></div>
+    <div class="nav-dot" data-id="s-relations" title="Relationships"></div>
+    <div class="nav-dot" data-id="s-quiz" title="Quiz"></div>
+  </div>
+</nav>
+
+<!-- ═══════════ 1 · WHO YOU ARE ═══════════ -->
+<div id="s-mindset">
+<div class="wrap">
+  <div class="eyebrow">Chapter 1</div>
+  <h2 class="sec-title">Who You Are</h2>
+  <p class="sec-lead">You are not a greeter. You are not a receptionist. You are the conductor of the entire floor. Every section, server, bartender, kitchen, runner, and takeaway operation is affected by your decisions.</p>
+
+  <div class="blockquote">
+    <p>"Confidence is not arrogance. It is the ability to stand in the middle of chaos and project calm, control, and warmth."</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-icon">🧭</span>
+      <div class="card-title">Situational Awareness</div>
+      <div class="card-text">You must see everything — who just walked in, who is still waiting, which section is getting slammed, where the bottleneck is forming. All at once.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Prioritisation Under Pressure</div>
+      <div class="card-text">You will constantly make split-second decisions. There is no manual for every scenario — you develop instinct through experience.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">💛</span>
+      <div class="card-title">Emotional Resilience</div>
+      <div class="card-text">Some guests will be impatient. Some nights feel relentless. You reset after every interaction and give the next guest your full warmth.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <div class="card-title">Memory</div>
+      <div class="card-text">The couple waiting 15 min, the party of 6 that called ahead, the VIP on table 12, the overloaded server, the takeaway due in 10 — all at once.</div>
+    </div>
+  </div>
+
+  <div class="banner" style="margin-top:40px;">
+    <div class="banner-title">You serve two "clients" simultaneously</div>
+    <p><strong>Your guests:</strong> They need to feel welcome, informed, and cared for from first minute to last.<br><br>
+    <strong>Your team:</strong> Servers, floaters, bartenders, and BOH depend on you to feed them tables at a manageable pace, communicate special requests, and protect them from being overwhelmed.</p>
+  </div>
+</div>
+<div class="divider"></div>
+</div>
+
+<!-- ═══════════ 2 · THE DOOR ═══════════ -->
+<div id="s-door">
+<div class="wrap">
+  <div class="eyebrow">Chapter 2</div>
+  <h2 class="sec-title">Controlling the Door</h2>
+  <p class="sec-lead">The door is your command centre. Everything starts and ends here. The moment a guest walks in, you are on. The moment they leave, you are still on.</p>
+
+  <div class="banner" style="background:linear-gradient(135deg,#1e3a2e,#2d5a42);">
+    <div class="banner-title" style="color:#90EE90;">⏱ The First 30 Seconds</div>
+    <p>A guest forms their impression of the entire restaurant within <strong>30 seconds</strong> of entering. In that window you must: <strong>1) Acknowledge</strong> — eye contact, smile, Irasshaimase. <strong>2) Read them</strong> — reservation, walk-in, or takeaway? <strong>3) Sort them</strong> — direct them to the right place immediately.</p>
+  </div>
+
+  <h3 style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--bordeaux-dark);margin:40px 0 6px;">Sort the crowd — triage order</h3>
+  <p style="font-size:14px;color:var(--text-light);margin-bottom:20px;">When multiple guests arrive at once, work through this order every time.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Takeaway first</div>
+        <div class="step-text">Point them to the takeaway station immediately. "Are you here to collect? Right this way" takes two seconds and clears space.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Reservations second</div>
+        <div class="step-text">Confirm the name, check the system, and either seat them or let them know you will be right with them.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Walk-ins third</div>
+        <div class="step-text">No immediate table? Take their name, party size, and give an honest wait time. Offer the bar.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Enquiries last</div>
+        <div class="step-text">Someone asking about the menu or a future booking — handle them once the immediate queue is clear, or get a floater to help.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--bordeaux-dark);margin:40px 0 16px;">Never forget a waiting guest</h3>
+  <ul class="blist">
+    <li><strong>Write it down</strong> — always log waiting guests with name, party size, arrival time and contact preference. Never rely on memory alone.</li>
+    <li><strong>Set mental checkpoints</strong> — every few minutes glance at your wait list. Who has been waiting longest?</li>
+    <li><strong>Communicate proactively</strong> — if a wait is running long, go to the guest before they come to you. "I haven't forgotten about you…"</li>
+    <li><strong>Use the bar</strong> — a guest waiting at the bar with a drink in hand is a guest who feels looked after.</li>
+  </ul>
+
+  <div class="banner" style="margin-top:36px;">
+    <div class="banner-title">🔖 The Bookend Principle</div>
+    <p>People remember the <strong>first and last moments</strong> of an experience most vividly. Your <em>Irasshaimase</em> at arrival and your <em>Mata Dozo</em> at departure are the two bookends that frame their entire memory of the evening. Make both of them count.</p>
+  </div>
+</div>
+<div class="divider"></div>
+</div>
+
+<!-- ═══════════ 3 · FLOOR ═══════════ -->
+<div id="s-floor">
+<div class="wrap">
+  <div class="eyebrow">Chapter 3</div>
+  <h2 class="sec-title">Floor Mastery</h2>
+  <p class="sec-lead">As host, you are the air traffic controller of the dining room. Every seating decision you make has a ripple effect on servers, kitchen, and guest experience.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-icon">🗺️</span>
+      <div class="card-title">Know the Floor Plan</div>
+      <div class="card-text">Covers per table, server sections, configurations (quiet Tuesday vs. busy Saturday), and which tables are harder to sell — and why.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔄</span>
+      <div class="card-title">Server Rotation</div>
+      <div class="card-text">Section 1 → 2 → 3 → back to 1. Default rhythm. Honour special requests but compensate in the next seat. Stagger — never triple-seat at once.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">👁️</span>
+      <div class="card-title">Read the Room</div>
+      <div class="card-text">Predict when tables free up without asking. Cross-reference with your wait list to give pinpoint-accurate estimates — that builds trust.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <div class="card-title">The Floater is Your Second Hand</div>
+      <div class="card-text">Flag overloaded sections, send them to buy time on a double-seat, redirect in real-time. They check in with you — point them to the biggest current need.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--bordeaux-dark);margin:44px 0 18px;">Read table progress without asking</h3>
+  <div class="table-read">
+    <div class="tr-row">
+      <span class="tr-emoji">📋</span>
+      <div><div class="tr-label">Menus still on table</div><div class="tr-sub">Haven't ordered yet — at least an hour away from leaving.</div></div>
+    </div>
+    <div class="tr-row">
+      <span class="tr-emoji">🍹</span>
+      <div><div class="tr-label">Drinks only, no food</div><div class="tr-sub">Just started — long way to go.</div></div>
+    </div>
+    <div class="tr-row">
+      <span class="tr-emoji">🍱</span>
+      <div><div class="tr-label">Mains on the table</div><div class="tr-sub">Halfway — 30–45 minutes depending on pace.</div></div>
+    </div>
+    <div class="tr-row hot">
+      <span class="tr-emoji">☕</span>
+      <div><div class="tr-label">Dessert menus out or coffee served</div><div class="tr-sub">Final stretch — around 15–20 minutes.</div></div>
+    </div>
+    <div class="tr-row hot" style="border-color:var(--bordeaux-light);">
+      <span class="tr-emoji">🧾</span>
+      <div><div class="tr-label">Bill presented</div><div class="tr-sub">Almost done — start preparing the table mentally.</div></div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+</div>
+
+<!-- ═══════════ 4 · RECOVERY ═══════════ -->
+<div id="s-recovery">
+<div class="wrap">
+  <div class="eyebrow">Chapter 4</div>
+  <h2 class="sec-title">Compensation &amp; Recovery</h2>
+  <p class="sec-lead">Things go wrong. A reservation is lost. A table is not ready when promised. Food takes too long. How you handle these moments defines whether a guest leaves angry — or impressed.</p>
+
+  <div class="blockquote">
+    <p>"Compensation is not an admission of failure — it is a demonstration of care."</p>
+  </div>
+
+  <div class="accordion-group">
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">🪑 Table not ready on time</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Act immediately. Do not make them stand awkwardly by the door. Say: <em>"I'm so sorry, your table is just being prepared. Let me seat you at the bar while you wait — drinks are on us."</em></p>
+        <p>Walk them to the bar personally. Inform the bartender. Set a mental timer and return within 5–10 minutes. When the table is ready, escort them yourself, apologise once more and wish them a wonderful evening.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">⏳ Long food wait time</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>If the kitchen is backed up and food is taking more than 25 minutes, the server should communicate this. If you notice a table that looks restless and the server is busy, flag it to the server or MOD.</p>
+        <p>Offer small bites to bridge the gap. <strong>Communication prevents complaints.</strong></p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">❌ Reservation lost or overbooked</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Stay calm. Never blame the system or a colleague in front of the guest. Say: <em>"I apologise for the confusion. Let me find you the best possible solution right now."</em></p>
+        <p>Check for any available table. If none: drinks at the bar on the house while you work on it. If truly unresolvable: offer to rebook at their preferred time with a complimentary starter. Take their contact details. <strong>This must be escalated to MOD — always.</strong></p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">🎂 Birthday or anniversary surprise</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>A guest mentioned a birthday during the reservation. You noted it. When they arrive, greet them by name: <em>"Happy birthday! We have a little something special for you tonight."</em></p>
+        <p>You have already flagged this to the server — complimentary dessert is coming. For an anniversary couple, a glass of spumante on the house and a warm <em>"This is on us"</em> turns a meal into a memory. This is <strong>Omotenashi</strong> at its finest. 🥂</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">⭐ The returning VIP without a reservation</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>A frequent guest walks in on a packed Saturday. You recognise them. Instead of turning them away: <em>"So great to see you again. Let me see what I can do."</em></p>
+        <p>Check the floor, find a solution — bar seating with priority for the next table, rearranging a 2-top, or asking a server to accommodate. The guest feels valued and remembered.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="banner" style="margin-top:32px;">
+    <div class="banner-title">The Golden Rule</div>
+    <p>Compensate <strong>before the guest has to ask</strong>. Proactive recovery is ten times more effective than reactive recovery. Always check with your MOD for current compensation guidelines.</p>
+  </div>
+</div>
+<div class="divider"></div>
+</div>
+
+<!-- ═══════════ 5 · COMMUNICATION ═══════════ -->
+<div id="s-comms">
+<div class="wrap">
+  <div class="eyebrow">Chapter 5</div>
+  <h2 class="sec-title">Communication — Every Direction</h2>
+  <p class="sec-lead">As host, you are the communication hub of the restaurant. Information flows through you in every direction. If you do not communicate, the system breaks down.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-icon">👥</span>
+      <div class="card-title">With Guests</div>
+      <div class="card-text">Be honest about wait times. Set expectations upfront. Never say "no" without an alternative. Read the room — a date couple vs. a group of friends vs. a business dinner all need different energy.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🍽️</span>
+      <div class="card-title">With Servers</div>
+      <div class="card-text">Brief on every seating: party size, allergies, special occasions, whether they're in a rush. Warn about large parties arriving. Flag unhappy tables before they escalate.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🍸</span>
+      <div class="card-title">With Bar &amp; Kitchen</div>
+      <div class="card-text">Alert the kitchen when a big group is about to be seated. Communicate bar tab transfers clearly to both bartender and server when a guest moves from bar to table.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">👔</span>
+      <div class="card-title">With MOD</div>
+      <div class="card-text">Escalate early — do not wait until a problem is a crisis. End-of-night debrief on what went well and what didn't. This is Kaizen in action.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--bordeaux-dark);margin:44px 0 18px;">📞 Phone Etiquette</h3>
+  <div style="background:var(--bordeaux-dark);color:white;border-radius:14px;padding:26px 30px;">
+    <p style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--gold);margin-bottom:18px;">"Welcome to Sticks'n'Sushi Borgergade. You're speaking with [your name] — how may I help you?"</p>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+      <li style="font-size:14px;opacity:0.9;">✦ Never say "I don't know" — say: <em>"Great question — let me find out for you."</em></li>
+      <li style="font-size:14px;opacity:0.9;">✦ End every call positively: <em>"Thank you for calling. Is there anything else? We look forward to seeing you."</em></li>
+      <li style="font-size:14px;opacity:0.9;">✦ On a busy night — a colleague can pick it up; the queue at the door comes first.</li>
+    </ul>
+  </div>
+</div>
+<div class="divider"></div>
+</div>
+
+<!-- ═══════════ 6 · SCENARIOS ═══════════ -->
+<div id="s-scenarios">
+<div class="wrap">
+  <div class="eyebrow">Chapter 6</div>
+  <h2 class="sec-title">Real Scenarios</h2>
+  <p class="sec-lead">Hosting means facing every possible situation. Tap each scenario to see exactly how to navigate it.</p>
+
+  <div class="accordion-group">
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">🌪️ The Friday Night Storm (19:30)</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Every table is full. Six parties on the wait list. Two late reservations just arrived simultaneously. A takeaway customer is at the door looking confused. A server is asking where to seat their regular walk-ins.</p>
+        <p><strong>What you do:</strong> Breathe. Triage. Takeaway → point them to the station (2 seconds). Both late reservations → acknowledge each: "Welcome! Give me one moment." Phone → let it ring once more. Server → "30 seconds." Now handle the reservations — check the floor, seat the one whose table is ready, offer the bar to the other. Update your wait list. Breathe again. You're in control.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">😤 The Angry Walk-in on a Full Night</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>A guest without a reservation becomes visibly frustrated when told there's a wait. Do not match their energy. Stay warm but firm:</p>
+        <p><em>"I completely understand your frustration, and I wish I could seat you right away. Right now our best option is about 30 minutes, and I'd love to offer you a drink at the bar while we get you sorted. I'll personally come find you the moment your table is ready."</em></p>
+        <p>Eye contact, open posture, and a genuine smile defuse most situations.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">🪑 The Guest Who Will Not Leave</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>A table has finished their meal, paid, and is now chatting for 45 minutes while three parties wait. This is delicate.</p>
+        <p>You can speak with the server about whether the guests would like to continue their evening at the bar. You can also take initiative yourself — guests already know their table has a ~1.5–2 hour window. We can always be warm and charming when communicating the need for the table.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">🥜 The Allergic Child</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>A family arrives and mentions their child has a severe nut allergy. Note it immediately. Brief the server personally. Double-check with the kitchen. Ensure the parents feel safe and confident.</p>
+        <p>This level of care is remembered forever. It is the difference between a restaurant and a home.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">😔 The Complaint at the Door</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>A guest stops you on the way out and says the food was disappointing. Do not be defensive. Do not explain why. Listen, empathise, and act:</p>
+        <p><em>"I'm really sorry to hear that. That's not the experience we want for you. Would you give me a moment to get our manager? I want to make sure we make this right."</em></p>
+        <p>Get the MOD. Follow up where possible. Use <strong>B.L.A.S.T.</strong> — Believe, Listen, Apologise, Satisfy, Thank.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="acc(this)">
+        <span class="acc-tag">⭐ The Walk-in Who Becomes a Regular</span>
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>A couple walks in without a reservation. You find them a table, remember their names, recommend your favourite dish, and check in when they leave.</p>
+        <p>Next time they visit, you recognise them: <em>"Welcome back! Great to see you again."</em> They book regularly from that point on. <strong>This is how hosts build the business.</strong></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="divider"></div>
+</div>
+
+<!-- ═══════════ 7 · RELATIONSHIPS ═══════════ -->
+<div id="s-relations">
+<div class="wrap">
+  <div class="eyebrow">Chapter 7</div>
+  <h2 class="sec-title">Your Relationship with Every Role</h2>
+  <p class="sec-lead">As host, you interact with every single person in the building. Understanding each relationship is essential to running a flawless floor.</p>
+
+  <div class="grid-3">
+    <div class="role-card">
+      <span class="role-emoji">🍽️</span>
+      <div class="role-name">Servers</div>
+      <div class="role-desc">Respect the rotation. Brief on every seating. Own double-seats and help where needed.</div>
+    </div>
+    <div class="role-card">
+      <span class="role-emoji">⚡</span>
+      <div class="role-name">Floaters</div>
+      <div class="role-desc">They need clear table numbers. Always flag non-standard seatings. Point them to the biggest live need.</div>
+    </div>
+    <div class="role-card">
+      <span class="role-emoji">🍸</span>
+      <div class="role-name">Bartenders</div>
+      <div class="role-desc">The bar is your waiting room. Always give a heads-up when sending guests. Confirm tab transfers.</div>
+    </div>
+    <div class="role-card">
+      <span class="role-emoji">👨‍🍳</span>
+      <div class="role-name">Kitchen</div>
+      <div class="role-desc">Stagger seatings to protect quality. Alert them about large incoming groups so nothing is a surprise.</div>
+    </div>
+    <div class="role-card">
+      <span class="role-emoji">👔</span>
+      <div class="role-name">MOD</div>
+      <div class="role-desc">Your safety net. Escalate early. Share wins. Ask for help. Great host–MOD partnership = smooth floor.</div>
+    </div>
+    <div class="role-card">
+      <span class="role-emoji">📦</span>
+      <div class="role-name">Takeaway</div>
+      <div class="role-desc">Same respect as dine-in. Sort them instantly at the door so they don't get lost in the seating queue.</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--bordeaux-dark);margin:48px 0 8px;">✅ Pre-shift Host Checklist</h3>
+  <p style="font-size:13.5px;color:var(--text-light);margin-bottom:18px;">Tap each item to mark it complete before your shift begins.</p>
+
+  <div class="cklist" id="ck">
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Review the reservation list — note VIPs, allergies, and special occasions</div>
+    </div>
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Confirm tonight's section configuration and communicate it to servers</div>
+    </div>
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Brief the bartender on potential bar-waiting guests this evening</div>
+    </div>
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Alert the kitchen about large parties expected tonight</div>
+    </div>
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Ensure the host stand is clean, organised, and ready for service</div>
+    </div>
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Coordinate with the floater on tonight's strategy and priorities</div>
+    </div>
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Confirm wait list system is ready — digital and paper backup</div>
+    </div>
+    <div class="ck-item" onclick="ck(this)">
+      <div class="ck-box">✓</div>
+      <div class="ck-label">Confirm takeaway station is clearly visible and accessible from the entrance</div>
+    </div>
+  </div>
+  <div class="ck-progress">
+    <div class="ck-bar"><div class="ck-fill" id="ckFill" style="width:0%"></div></div>
+    <div class="ck-pct" id="ckPct">0%</div>
+  </div>
+</div>
+<div class="divider"></div>
+</div>
+
+<!-- ═══════════ 8 · QUIZ ═══════════ -->
+<div id="s-quiz">
+<div class="wrap">
+  <div class="eyebrow">Test Yourself</div>
+  <h2 class="sec-title">Are You Ready?</h2>
+  <p class="sec-lead">Eight questions across everything you've just learned. Let's see how well you know the role.</p>
+
+  <div class="quiz-wrap">
+    <div id="qMain">
+      <div class="quiz-q" id="qQ">A takeaway guest, two walk-ins, and a reservation all arrive at the door at once. What do you handle FIRST?</div>
+      <div class="quiz-score-bar" id="qPips"><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div><div class="quiz-pip"></div></div>
+      <div class="quiz-opts" id="qOpts" style="margin-top:20px;"><button class="quiz-opt">The reservation — they booked ahead</button><button class="quiz-opt">The walk-ins — they got there first</button><button class="quiz-opt">The takeaway guest — two seconds and they're sorted</button><button class="quiz-opt">Call a floater to help</button></div>
+      <div class="quiz-fb" id="qFb"></div>
+      <div class="quiz-footer">
+        <span class="quiz-count" id="qCount">Question 1 of 8</span>
+        <button class="btn" id="qNext" onclick="nextQ()" disabled="">Next question →</button>
+      </div>
+    </div>
+    <div id="qResult" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:60px;margin-bottom:14px;" id="qEmoji">🎉</div>
+      <div style="font-family:&#39;Barlow Condensed&#39;,sans-serif;font-size:42px;font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--bordeaux-dark);margin-bottom:10px;" id="qScore"></div>
+      <div style="font-size:15px;color:var(--text-light);margin-bottom:28px;line-height:1.6;" id="qMsg"></div>
+      <button class="btn" onclick="resetQ()">Try again</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ FINAL ═══════════ -->
+<section class="final">
+  <h2 class="final-title">Irasshaimase.<br><span>Mata Dozo.</span></h2>
+  <p class="final-sub">"You don't need to be perfect. You need to be present, warm, honest, and always willing to improve."</p>
+  <div class="kaizen">改善 &nbsp; Kaizen</div>
+  <p class="final-note">Every shift, a little better than the last.</p>
+</section>
+
+<!-- ═══════════ JS ═══════════ -->
+<script>
+/* ── PROGRESS BAR ── */
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('pgBar').style.width = Math.min(100, (scrollY / total) * 100) + '%';
+});
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.wrap').forEach(el => revealObs.observe(el));
+
+/* ── NAV DOTS ── */
+const sectionIds = ['s-mindset','s-door','s-floor','s-recovery','s-comms','s-scenarios','s-relations','s-quiz'];
+const dots = document.querySelectorAll('.nav-dot');
+const dotObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      dots.forEach(d => d.classList.remove('active'));
+      const d = document.querySelector(`.nav-dot[data-id="${e.target.id}"]`);
+      if (d) d.classList.add('active');
+    }
+  });
+}, { threshold: 0.35 });
+sectionIds.forEach(id => { const el = document.getElementById(id); if (el) dotObs.observe(el); });
+dots.forEach(dot => dot.addEventListener('click', () => {
+  document.getElementById(dot.dataset.id)?.scrollIntoView({ behavior:'smooth' });
+}));
+
+/* ── ACCORDION ── */
+function acc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.acc-head.open').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) { btn.classList.add('open'); body.classList.add('open'); }
+}
+
+/* ── CHECKLIST ── */
+function ck(item) {
+  item.classList.toggle('done');
+  const items = document.querySelectorAll('.ck-item');
+  const done = document.querySelectorAll('.ck-item.done').length;
+  const pct = Math.round((done / items.length) * 100);
+  document.getElementById('ckFill').style.width = pct + '%';
+  document.getElementById('ckPct').textContent = pct + '%';
+}
+
+/* ── QUIZ ── */
+const questions = [
+  {
+    q: "A takeaway guest, two walk-ins, and a reservation all arrive at the door at once. What do you handle FIRST?",
+    opts: ["The reservation — they booked ahead", "The walk-ins — they got there first", "The takeaway guest — two seconds and they're sorted", "Call a floater to help"],
+    correct: 2,
+    fb: "Correct! Takeaway is always first — it takes two seconds, clears the doorway, and reduces the visible crowd immediately."
+  },
+  {
+    q: "You promised a guest a 15-minute wait. It's now been 20 minutes and the table isn't ready. What do you do?",
+    opts: ["Wait — they'll come to you when ready", "Go proactively to the guest and update them before they approach you", "Ask the server to handle it", "Ignore it — a few extra minutes won't matter"],
+    correct: 1,
+    fb: "Exactly right. Always communicate proactively. Going to them before they come to you shows control and respect — it builds trust even when things are delayed."
+  },
+  {
+    q: "A server in Section 2 has just been triple-seated. What do you do?",
+    opts: ["Keep seating Section 2 — they can handle it", "Stop seating Section 2, inform the server, and send the floater to help start the tables", "Skip Section 2 silently without telling anyone", "Ask the MOD to handle the floor"],
+    correct: 1,
+    fb: "Spot on. Stop seating their section, communicate it directly, and deploy the floater. Protecting your team is just as important as serving guests."
+  },
+  {
+    q: "Dessert menus have just arrived at Table 8. How long do you estimate before they leave?",
+    opts: ["5 minutes", "15–20 minutes", "30–45 minutes", "Over an hour"],
+    correct: 1,
+    fb: "Correct — dessert or coffee means final stretch, roughly 15–20 minutes. Use this to prepare the next seating and give accurate wait estimates."
+  },
+  {
+    q: "A guest's reservation cannot be found anywhere in the system on a full Saturday. What do you NOT do?",
+    opts: ["Stay calm and look for the best available solution", "Blame the reservation system or a colleague in front of the guest", "Offer drinks at the bar while you sort it out", "Escalate to the MOD"],
+    correct: 1,
+    fb: "Never blame the system or a colleague in front of a guest. Own the situation, stay calm, and find a solution. Always escalate to your MOD."
+  },
+  {
+    q: "A couple mentions it's their anniversary when they arrive. What's the ideal response?",
+    opts: ["Smile and seat them normally", "Note it, seat them warmly, and coordinate with the server for a small complimentary gesture", "Tell them to mention it to the server", "Offer a discount on the bill"],
+    correct: 1,
+    fb: "This is Omotenashi — anticipating needs before they're asked. A couple of glasses of spumante on the house and a warm congratulation turns a meal into a memory they'll talk about."
+  },
+  {
+    q: "You notice a table that looks unhappy — they've been glancing around and seem restless. What do you do?",
+    opts: ["Do nothing — it's the server's job", "Flag it to the server before it becomes a complaint", "Ask the guests directly if something is wrong", "Tell the MOD immediately"],
+    correct: 1,
+    fb: "Proactive communication is key. Flag it to the server first — they know the table best. This prevents small issues from becoming formal complaints."
+  },
+  {
+    q: "What is The Bookend Principle?",
+    opts: ["Always book tables at both ends of the dining room first", "People remember the first and last moments of an experience most — make both count", "Open and close the door for every single guest", "Confirm every reservation at arrival and departure"],
+    correct: 1,
+    fb: "Exactly. Your Irasshaimase at arrival and your Mata Dozo at departure frame the entire memory of the evening. Both moments matter as much as everything in between."
+  }
+];
+
+let qIdx = 0, qScore = 0, qAnswered = false;
+const results = [];
+
+function renderQ() {
+  const q = questions[qIdx];
+  document.getElementById('qQ').textContent = q.q;
+  document.getElementById('qCount').textContent = `Question ${qIdx + 1} of ${questions.length}`;
+  document.getElementById('qNext').disabled = true;
+  const fb = document.getElementById('qFb');
+  fb.className = 'quiz-fb'; fb.textContent = '';
+  qAnswered = false;
+
+  // pips
+  const pips = document.getElementById('qPips');
+  pips.innerHTML = '';
+  questions.forEach((_, i) => {
+    const pip = document.createElement('div');
+    pip.className = 'quiz-pip' + (results[i] === true ? ' correct' : results[i] === false ? ' wrong' : '');
+    pips.appendChild(pip);
+  });
+
+  const opts = document.getElementById('qOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = o;
+    btn.onclick = () => answerQ(i, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQ(i, btn) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = questions[qIdx];
+  const isCorrect = i === q.correct;
+  if (isCorrect) { qScore++; results[qIdx] = true; }
+  else { results[qIdx] = false; }
+
+  document.querySelectorAll('.quiz-opt').forEach((b, idx) => {
+    if (idx === q.correct) b.classList.add('correct');
+    else if (idx === i && !isCorrect) b.classList.add('wrong');
+    else b.classList.add('disabled');
+  });
+
+  const fb = document.getElementById('qFb');
+  fb.textContent = q.fb;
+  fb.className = 'quiz-fb show ' + (isCorrect ? 'good' : 'bad');
+
+  const nextBtn = document.getElementById('qNext');
+  nextBtn.disabled = false;
+  if (qIdx === questions.length - 1) nextBtn.textContent = 'See my results →';
+}
+
+function nextQ() {
+  qIdx++;
+  if (qIdx >= questions.length) {
+    showResult();
+  } else {
+    document.getElementById('qNext').textContent = 'Next question →';
+    renderQ();
+  }
+}
+
+function showResult() {
+  document.getElementById('qMain').style.display = 'none';
+  document.getElementById('qResult').style.display = 'block';
+  const pct = Math.round((qScore / questions.length) * 100);
+  const emoji = pct >= 87 ? '🏆' : pct >= 62 ? '🎯' : '📚';
+  const msg = pct >= 87
+    ? 'Outstanding! You have the mindset and knowledge of a great host. Your floor is in safe hands.'
+    : pct >= 62
+    ? 'Solid performance — you understand the core of the role. Review the chapters you found tricky and you\'ll be excellent.'
+    : 'Good start. Every expert was once a beginner. Revisit the guide and try again — you\'ll improve with each read.';
+  document.getElementById('qEmoji').textContent = emoji;
+  document.getElementById('qScore').textContent = `${qScore} / ${questions.length} — ${pct}%`;
+  document.getElementById('qMsg').textContent = msg;
+}
+
+function resetQ() {
+  qIdx = 0; qScore = 0; qAnswered = false;
+  results.length = 0;
+  document.getElementById('qNext').textContent = 'Next question →';
+  document.getElementById('qMain').style.display = 'block';
+  document.getElementById('qResult').style.display = 'none';
+  renderQ();
+}
+
+renderQ();
+</script>
+
+
+</body></html>
